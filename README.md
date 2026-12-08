@@ -32,21 +32,21 @@ This foundation does **not** yet include the durable worker, provider API adapte
 
 ## Supabase
 
-Apply `supabase/migrations/20261208193722_taskflow_foundation.sql` and `supabase/migrations/20261208193743_taskflow_foreign_key_indexes.sql` only to a **dedicated TaskFlow project**, never to SutoHealth or another production database.
+Apply `supabase/migrations/20261208193722_taskflow_foundation.sql` only to a **dedicated TaskFlow project**, never to SutoHealth or another production database.
 
 For a fresh Supabase project:
 - Get the Project URL and publishable key from the Supabase Connect dialog.
-- Apply the SQL migrations in order.
+- Apply the SQL migration in the Supabase SQL Editor or with Supabase CLI.
 - Configure Auth email confirmation and redirect URLs for local and production domains.
 - Keep all secret keys server-side. Never use `NEXT_PUBLIC_` for a Supabase secret key or model credentials.
 
-The current app uses the Supabase SSR pattern with `getClaims()` to validate identity and cookie refresh in `proxy.ts`.
+The current app uses the current Supabase SSR pattern with `getClaims()` to validate identity and cookie refresh in `proxy.ts`.
 
 ## Vercel deployment
 
 1. Create a new Vercel project and import this repository.
 2. Framework preset: Next.js.
-3. Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` from the dedicated TaskFlow project.
+3. Set the two public Supabase variables from the dedicated TaskFlow project.
 4. Set the production domain after DNS is available.
 5. Deploy and verify `/api/health`, `/login`, `/signup` and `/dashboard`.
 
