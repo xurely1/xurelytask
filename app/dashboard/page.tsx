@@ -7,7 +7,7 @@ export default async function DashboardPage() {
   if (!supabase) {
     return <main className="auth-wrap"><section className="auth-card"><Link href="/" className="brand">XURELY<span>.</span></Link><h1 style={{fontSize:28}}>Connect your database</h1><p className="muted">Add the Supabase URL and publishable key to enable authentication and the workspace.</p><Link className="btn btn-primary" href="/">Back to site</Link></section></main>;
   }
-  const { data: { claims } } = await supabase.auth.getClaims();
+  const { data: claims } = await supabase.auth.getClaims();
   if (!claims) redirect("/login");
   const email = typeof claims.email === "string" ? claims.email : "Signed-in user";
 
