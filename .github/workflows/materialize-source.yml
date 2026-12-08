@@ -1,0 +1,32 @@
+name: Materialize TaskFlow source
+on:
+  push:
+    paths:
+      - taskflow-source.tar.gz
+
+permissions:
+  contents: write
+
+jobs:
+  expand-source:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Validate source archive
+        run: tar -tzf taskflow-source.tar.gz >/dev/null
+
+      - name: Expand application into repository root
+        run: |
+          tar -xzf taskflow-source.tar.gz
+          test -f xurely-taskflow/package.json
+          cp -a xurely-taskflow/. .
+          rm -rf xurely-taskflow taskflow-source.tar.gz
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add Xurely TaskFlow application source"
+          git push origin HEAD:main
