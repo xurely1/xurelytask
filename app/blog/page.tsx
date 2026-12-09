@@ -28,9 +28,9 @@ export default function BlogIndexPage() {
           {blogPosts.map((post, index) => (
             <article className={index === 0 ? "blog-card blog-card-featured" : "blog-card"} key={post.slug}>
               <div className="blog-card-top"><span className="blog-category">{post.category}</span><span className="muted">{post.readTime}</span></div>
-              <h2><Link href={\`/blog/\${post.slug}\`}>{post.title}</Link></h2>
+              <h2><Link href={`/blog/${post.slug}`}>{post.title}</Link></h2>
               <p>{post.excerpt}</p>
-              <div className="blog-card-bottom"><span>{post.publishedAt}</span><Link className="text-link" href={\`/blog/\${post.slug}\`}>Read article ↗</Link></div>
+              <div className="blog-card-bottom"><span>{post.publishedAt}</span><Link className="text-link" href={`/blog/${post.slug}`}>Read article ↗</Link></div>
             </article>
           ))}
         </div>
