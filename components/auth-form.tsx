@@ -33,7 +33,7 @@ export default function AuthForm({ mode, accountType = "individual" }: { mode: "
               account_type: accountType,
               signup_source: "taskflow_website"
             },
-            emailRedirectTo: \`\${window.location.origin}/auth/callback\`
+            emailRedirectTo: `${window.location.origin}/auth/callback`
           }
         });
         if (error) throw error;
