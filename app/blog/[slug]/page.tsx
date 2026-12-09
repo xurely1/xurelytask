@@ -10,7 +10,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const post = blogPosts.find((item) => item.slug === slug);
   if (!post) return { title: "Article not found — Xurely TaskFlow" };
-  return { title: \`\${post.title} — Xurely TaskFlow\`, description: post.excerpt };
+  return { title: `${post.title} — Xurely TaskFlow`, description: post.excerpt };
 }
 
 export default async function BlogArticlePage({ params }: { params: Promise<{ slug: string }> }) {
