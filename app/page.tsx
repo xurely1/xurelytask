@@ -95,13 +95,13 @@ export default function HomePage() {
         <div className="section-head"><div className="eyebrow">PICK YOUR STARTING POINT</div><h2>Simple for individuals. Flexible for developers.</h2><p>Choose a signup path that matches how you want to use TaskFlow. You can change your plan as your workload grows.</p></div>
         <div className="path-grid">
           <article className="path-card">
-            <div className="path-icon">{"</>"}</div><span className="path-kicker">BUILD WITH TASKFLOW</span><h3>I'm a developer</h3>
+            <div className="path-icon">{"</>"}</div><span className="path-kicker">BUILD WITH TASKFLOW</span><h3>I&apos;m a developer</h3>
             <p>Bring your own API keys, organise AI work by project and build around an execution layer that is designed for retries, checkpoints and provider choice.</p>
             <ul><li>Developer-first setup</li><li>API and CLI-oriented plans</li><li>Clear separation of platform and model costs</li></ul>
             <Link className="btn btn-primary" href="/signup?type=developer">Create developer account ↗</Link>
           </article>
           <article className="path-card path-card-alt">
-            <div className="path-icon">✳</div><span className="path-kicker">GET WORK OFF YOUR PLATE</span><h3>I'm an individual</h3>
+            <div className="path-icon">✳</div><span className="path-kicker">GET WORK OFF YOUR PLATE</span><h3>I&apos;m an individual</h3>
             <p>Start with a personal workspace. You do not need to design a workflow engine or manage infrastructure just to organise repeatable AI work.</p>
             <ul><li>Personal workspace</li><li>Choose your preferred AI provider</li><li>Upgrade when your needs grow</li></ul>
             <Link className="btn btn-secondary" href="/signup?type=individual">Create individual account ↗</Link>
@@ -157,7 +157,7 @@ export default function HomePage() {
         <div className="center-action"><Link className="btn btn-secondary" href="/blog">Explore all field notes ↗</Link></div>
       </section>
 
-      <section className="section shell"><div className="cta"><h2>Your models. Your workflows. Your rules.</h2><p>Choose a starting point and get your TaskFlow workspace set up.</p><div className="cta-actions"><Link href="/signup?type=developer" className="btn">I'm a developer ↗</Link><Link href="/signup?type=individual" className="btn">I'm an individual ↗</Link></div></div></section>
+      <section className="section shell"><div className="cta"><h2>Your models. Your workflows. Your rules.</h2><p>Choose a starting point and get your TaskFlow workspace set up.</p><div className="cta-actions"><Link href="/signup?type=developer" className="btn">I&apos;m a developer ↗</Link><Link href="/signup?type=individual" className="btn">I&apos;m an individual ↗</Link></div></div></section>
 
       <footer className="shell footer"><Logo/><span>© {new Date().getFullYear()} Xurely. Get it done.</span><div className="footer-links"><Link href="/compare">Why Xurely</Link><Link href="/blog">Field notes</Link><a href="mailto:hello@xurely.co">Contact</a></div></footer>
     </main>
