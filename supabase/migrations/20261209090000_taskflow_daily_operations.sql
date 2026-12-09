@@ -219,8 +219,10 @@ using (
 )
 with check (
   exists (
-    select 1 from public.workspaces w
-    where w.id=shopping_list_items.workspace_id
+    select 1 from public.shopping_lists l
+    join public.workspaces w on w.id=l.workspace_id
+    where l.id=shopping_list_items.list_id
+      and l.workspace_id=shopping_list_items.workspace_id
       and (w.owner_id=(select auth.uid()) or exists (
         select 1 from public.workspace_members m
         where m.workspace_id=w.id and m.user_id=(select auth.uid()) and m.role in ('owner','admin','member')
