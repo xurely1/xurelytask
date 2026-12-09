@@ -19,6 +19,10 @@ type ShoppingItem = {
   id: string; list_id: string; name: string; quantity: string | null;
   is_purchased: boolean; sort_order: number;
 };
+type ApiToken = {
+  id: string; name: string; scopes: string[]; last_used_at: string | null;
+  revoked_at: string | null; created_at: string;
+};
 
 const packOptions: { value: Pack; label: string; description: string }[] = [
   { value: "personal", label: "Personal", description: "Everyday priorities, reminders, shopping and personal admin." },
@@ -81,6 +85,10 @@ export default function TaskFlowWorkspace({
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const [apiTokens, setApiTokens] = useState<ApiToken[]>([]);
+  const [apiTokenName, setApiTokenName] = useState("OpenClaw connection");
+  const [oneTimeApiToken, setOneTimeApiToken] = useState("");
+  const [tokenBusy, setTokenBusy] = useState(false);
 
   const supabase = useMemo(() => createClient(), []);
 
@@ -109,6 +117,14 @@ export default function TaskFlowWorkspace({
       if (itemResult.error) setError(itemResult.error.message);
       else setItems((itemResult.data || []) as ShoppingItem[]);
     } else setItems([]);
+    try {
+      const tokenResponse = await fetch(`/api/settings/api-tokens?workspace_id=${encodeURIComponent(workspaceId)}`, { cache: "no-store" });
+      const tokenPayload = await tokenResponse.json() as { tokens?: ApiToken[]; error?: string };
+      if (tokenResponse.ok) setApiTokens(tokenPayload.tokens || []);
+      else setError(tokenPayload.error || "Could not load workspace API keys.");
+    } catch {
+      setError("Could not load workspace API keys.");
+    }
     setLoading(false);
   }
 
@@ -244,6 +260,80 @@ export default function TaskFlowWorkspace({
     if (updateError) setError(updateError.message); else await loadWorkspace();
   }
 
+  async function createApiToken(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!apiTokenName.trim()) return;
+    setTokenBusy(true); setError(""); setNotice(""); setOneTimeApiToken("");
+    try {
+      const response = await fetch("/api/settings/api-tokens", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ workspaceId, name: apiTokenName.trim() }),
+      });
+      const payload = await response.json() as { token?: string; error?: string };
+      if (!response.ok || !payload.token) {
+        setError(payload.error || "Could not create a workspace API key.");
+      } else {
+        setOneTimeApiToken(payload.token);
+        setApiTokenName("");
+        setNotice("TaskFlow API key created. Copy it now; the secret is shown only once.");
+        const tokenResponse = await fetch(`/api/settings/api-tokens?workspace_id=${encodeURIComponent(workspaceId)}`, { cache: "no-store" });
+        const tokenPayload = await tokenResponse.json() as { tokens?: ApiToken[] };
+        if (tokenResponse.ok) setApiTokens(tokenPayload.tokens || []);
+      }
+    } catch {
+      setError("Could not create a workspace API key. Please try again.");
+    }
+    setTokenBusy(false);
+  }
+
+  async function revokeApiToken(tokenId: string) {
+    if (!window.confirm("Revoke this TaskFlow API key? Any OpenClaw connection using it will stop working.")) return;
+    setTokenBusy(true); setError(""); setNotice("");
+    try {
+      const response = await fetch(`/api/settings/api-tokens/${tokenId}`, { method: "DELETE" });
+      const payload = await response.json() as { revoked?: boolean; error?: string };
+      if (!response.ok || !payload.revoked) setError(payload.error || "This key could not be revoked.");
+      else {
+        setNotice("TaskFlow API key revoked.");
+        setApiTokens((current) => current.map((item) => item.id === tokenId ? { ...item, revoked_at: new Date().toISOString() } : item));
+        if (oneTimeApiToken) setOneTimeApiToken("");
+      }
+    } catch {
+      setError("Could not revoke this API key.");
+    }
+    setTokenBusy(false);
+  }
+
+  async function copyText(value: string, successMessage: string) {
+    try {
+      await navigator.clipboard.writeText(value);
+      setNotice(successMessage);
+    } catch {
+      setError("Clipboard access is unavailable. Select and copy the text manually.");
+    }
+  }
+
+  const openClawConfig = [
+    "{",
+    '  "mcp": {',
+    '    "servers": {',
+    '      "taskflow": {',
+    '        "url": "https://taskflow.xurely.co/api/mcp",',
+    '        "transport": "streamable-http",',
+    '        "enabled": true,',
+    '        "headers": {',
+    '          "Authorization": "Bearer ${TASKFLOW_API_KEY}"',
+    "        },",
+    '        "toolFilter": {',
+    '          "include": ["taskflow_*"]',
+    "        }",
+    "      }",
+    "    }",
+    "  }",
+    "}",
+  ].join("\n");
+
   const openTasks = tasks.filter(isOpen);
   const viewTitle: Record<View, string> = {
     overview: "Your day, under control", tasks: "Tasks & follow-ups", reminders: "Reminders", shopping: "Shopping lists", integrations: "Connections",
@@ -358,14 +448,41 @@ export default function TaskFlowWorkspace({
 
             {view === "integrations" && <div className="panel">
               <span className="mvp-kicker">CUSTOMER-OWNED CONNECTIONS</span><h2 className="section-label">Your tools. Your APIs. Your accounts.</h2>
-              <p className="muted mvp-copy">TaskFlow supplies the orchestration and execution layer. You connect and pay for the APIs, services and provider accounts used by your workflows. We do not bundle third-party API usage or mark up model tokens.</p>
+              <p className="muted mvp-copy">TaskFlow provides the workspace and execution layer. You supply and pay for your own model-provider accounts and any external service APIs such as Jira, Shopify, calendars or practice-management systems. TaskFlow does not bundle API usage or add token markups.</p>
+
               <div className="mvp-connection-grid">
-                <article className="mvp-connection"><span className="mvp-connection-mark">BYOK</span><h3>Model providers</h3><p>Bring your own OpenAI, Anthropic, Google, OpenRouter or other supported provider credentials.</p><span className="mvp-planned">Credential vault / adapter rollout</span></article>
-                <article className="mvp-connection"><span className="mvp-connection-mark">API</span><h3>Business APIs</h3><p>Connect your own Jira, Linear, Shopify, WooCommerce, calendar or practice-management systems when their adapters are available.</p><span className="mvp-planned">Customer API credentials</span></article>
-                <article className="mvp-connection"><span className="mvp-connection-mark">🦞</span><h3>OpenClaw</h3><p>Optional self-hosted agent runtime. OpenClaw itself is open-source; the model provider and infrastructure remain your responsibility.</p><span className="mvp-planned">Connector design in progress</span></article>
+                <article className="mvp-connection"><span className="mvp-connection-mark">BYOK</span><h3>Model providers</h3><p>Use your own model-provider account and API credentials. Provider billing stays between you and that provider.</p><span className="mvp-planned">Provider adapters expand over time</span></article>
+                <article className="mvp-connection"><span className="mvp-connection-mark">API</span><h3>Business APIs</h3><p>Bring your own credentials and permissions for Jira, Linear, Shopify, WooCommerce, calendars and other services.</p><span className="mvp-planned">Customer-owned APIs</span></article>
+                <article className="mvp-connection"><span className="mvp-connection-mark">MCP</span><h3>OpenClaw</h3><p>Connect your self-hosted OpenClaw Gateway to TaskFlow's remote MCP endpoint using a workspace-scoped TaskFlow key.</p><span className="mvp-live">MCP endpoint available on this build</span></article>
               </div>
-              <div className="mvp-security-note"><strong>OpenClaw security note</strong><p>Its Gateway bearer token grants operator-level access, not a narrow per-task permission. We will not ask you to paste a personal Gateway token into the browser. The integration will use a customer-run, scoped bridge or an isolated Gateway with restricted tools.</p></div>
-              <p className="mvp-footnote">The current MVP includes manual task capture, daily in-app summaries, reminders and shopping lists. External service sync, model execution workers and scheduled message delivery are not represented as live integrations.</p>
+
+              <section className="mvp-api-key-panel">
+                <div className="mvp-panel-head"><div><span className="mvp-kicker">TASKFLOW MCP ACCESS</span><h2 className="section-label">Workspace API keys</h2></div><span className="status">{apiTokens.filter((item) => !item.revoked_at).length} ACTIVE</span></div>
+                <p className="mvp-footnote">Create a key for your OpenClaw connection. It can access only this workspace's daily brief, tasks, reminders and shopping lists. The secret is shown once and stored as a one-way hash.</p>
+                <form className="mvp-inline-form" onSubmit={(event) => void createApiToken(event)}>
+                  <input value={apiTokenName} onChange={(event) => setApiTokenName(event.target.value)} placeholder="Key label (e.g. OpenClaw home)" aria-label="API key label" maxLength={80} required />
+                  <button className="btn btn-primary" disabled={tokenBusy}>Create API key</button>
+                </form>
+                {oneTimeApiToken && <div className="mvp-created-key" role="status"><div><strong>Copy this key now</strong><span>It will not be shown again after you leave this panel.</span></div><code>{oneTimeApiToken}</code><button className="btn btn-primary" type="button" onClick={() => void copyText(oneTimeApiToken, "TaskFlow API key copied.")}>Copy key</button></div>}
+                <div className="mvp-token-list">
+                  {apiTokens.map((token) => <div className="mvp-token-row" key={token.id}><div><strong>{token.name}</strong><span>{token.scopes.join(" · ")}</span><small>{token.revoked_at ? "Revoked" : token.last_used_at ? `Last used ${dateTime(token.last_used_at)}` : "Not used yet"} · Created {dateTime(token.created_at)}</small></div>{token.revoked_at ? <span className="mvp-status-tag complete">REVOKED</span> : <button className="mvp-text-button" type="button" disabled={tokenBusy} onClick={() => void revokeApiToken(token.id)}>Revoke</button>}</div>)}
+                  {apiTokens.length === 0 && <p className="muted">No workspace API keys created yet.</p>}
+                </div>
+              </section>
+
+              <section className="mvp-api-key-panel">
+                <div className="mvp-panel-head"><div><span className="mvp-kicker">OPENCLAW SETUP</span><h2 className="section-label">Connect the TaskFlow MCP server</h2></div></div>
+                <ol className="mvp-setup-steps">
+                  <li>Create a TaskFlow API key above. Copy it once and keep it in your OpenClaw host's secret store or environment.</li>
+                  <li>In OpenClaw, add a remote MCP server using Streamable HTTP. Keep the bearer value in an environment variable named <code>TASKFLOW_API_KEY</code>, not in a shared or committed config file.</li>
+                  <li>Run <code>openclaw mcp doctor taskflow --probe</code> to confirm the server and its tools are reachable.</li>
+                </ol>
+                <pre className="mvp-config"><code>{openClawConfig}</code></pre>
+                <div className="mvp-config-actions"><button className="btn btn-secondary" type="button" onClick={() => void copyText(openClawConfig, "OpenClaw MCP config copied.")}>Copy OpenClaw config</button><span className="mvp-footnote">Endpoint: https://taskflow.xurely.co/api/mcp</span></div>
+              </section>
+
+              <div className="mvp-security-note"><strong>Security and cost boundaries</strong><p>This key is not your OpenClaw Gateway token. It grants only the TaskFlow workspace actions listed above and can be revoked here. OpenClaw is open-source software you host and operate; you remain responsible for your model-provider account, hosting, messaging channels and external API charges. Store the TaskFlow key using OpenClaw's supported secret/environment handling.</p></div>
+              <p className="mvp-footnote">MCP tools currently manage TaskFlow records only. They do not call Jira, Shopify, calendar, clinical or legal APIs. Clinic and legal packs remain administrative templates, not professional advice or automated professional decisions.</p>
             </div>}
           </>
         )}
