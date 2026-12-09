@@ -113,13 +113,19 @@ export default function TaskFlowWorkspace({
   }
 
   useEffect(() => {
-    void loadWorkspace();
+    let active = true;
+    Promise.resolve().then(() => {
+      if (active) void loadWorkspace();
+    });
+    return () => {
+      active = false;
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [workspaceId]);
 
   const today = localDayStart();
   const tomorrow = today + 24 * 60 * 60 * 1000;
-  const now = Date.now();
+  const now = new Date().getTime();
   const dueToday = tasks.filter((task) => isOpen(task) && task.due_at && new Date(task.due_at).getTime() >= today && new Date(task.due_at).getTime() < tomorrow);
   const overdue = tasks.filter((task) => isOpen(task) && task.due_at && new Date(task.due_at).getTime() < today);
   const completedToday = tasks.filter((task) => task.completed_at && new Date(task.completed_at).getTime() >= today);
@@ -181,7 +187,7 @@ export default function TaskFlowWorkspace({
     if (!supabase) return;
     if (reminder.recurrence_rule) {
       const nextDue = new Date(reminder.due_at);
-      const anchor = new Date(Math.max(Date.now(), nextDue.getTime()));
+      const anchor = new Date(Math.max(new Date().getTime(), nextDue.getTime()));
       let attempts = 0;
       while (nextDue.getTime() <= anchor.getTime() && attempts < 120) {
         if (reminder.recurrence_rule === "daily") nextDue.setDate(nextDue.getDate() + 1);
