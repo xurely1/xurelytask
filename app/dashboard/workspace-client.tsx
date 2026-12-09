@@ -112,7 +112,10 @@ export default function TaskFlowWorkspace({
     setLoading(false);
   }
 
-  useEffect(() => { void loadWorkspace(); /* load once per workspace */ // eslint-disable-line react-hooks/exhaustive-deps\n  }, [workspaceId]);
+  useEffect(() => {
+    void loadWorkspace();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [workspaceId]);
 
   const today = localDayStart();
   const tomorrow = today + 24 * 60 * 60 * 1000;
