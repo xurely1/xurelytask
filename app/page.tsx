@@ -1,20 +1,30 @@
 import Link from "next/link";
+import { blogPosts } from "@/lib/blog";
 
 const features = [
-  ["01", "Persistent execution queue", "Tasks stay queued, ordered and recoverable through browser closures, worker restarts and provider interruptions."],
-  ["02", "Bring your own models", "Connect your own OpenAI, Anthropic, Gemini, Groq, Mistral or OpenRouter credentials. Choose free or paid provider accounts."],
-  ["03", "Quota-aware recovery", "Classify rate limits, exhausted quotas, billing errors and transient failures. Use an authorised fallback or wait for the next eligible retry."],
-  ["04", "Checkpoints and run history", "Resume from saved progress instead of starting over. Inspect attempts, logs, output summaries and task verification."],
-  ["05", "WhatsApp and Telegram", "Send tasks from chat and receive compact completion digests, queue summaries and important alerts."],
-  ["06", "Developer access", "Submit and manage executions using API, CLI and webhooks. Keep the web console as your control plane."],
-];
+  ["01", "Persistent task state", "A task should keep its progress when a browser closes, a process restarts or a provider interrupts a run."],
+  ["02", "Bring your own models", "Connect the providers you choose. Keep model accounts, API keys and usage billing under your control."],
+  ["03", "Quota-aware recovery", "Distinguish rate limits, exhausted quotas, billing errors and transient failures before deciding what happens next."],
+  ["04", "Approved fallbacks", "Choose which providers may be used as fallbacks. Never silently switch to an account you have not authorized."],
+  ["05", "Useful run history", "See attempts, checkpoints, provider responses and the final outcome instead of guessing what happened."],
+  ["06", "Chat and developer access", "A focused web workspace, with API, CLI and messaging workflows planned as the execution platform rolls out."]
+] as const;
+
+const providers = [
+  { name: "OpenAI", models: "GPT models", icon: "/providers/openai.svg" },
+  { name: "Anthropic", models: "Claude models", icon: "/providers/anthropic.svg" },
+  { name: "Google", models: "Gemini models", icon: "/providers/gemini.svg" },
+  { name: "Groq", models: "GroqCloud", icon: "/providers/groq.svg" },
+  { name: "Mistral", models: "Mistral models", icon: "/providers/mistral.svg" },
+  { name: "OpenRouter", models: "Multi-provider access", icon: "/providers/openrouter.svg" }
+] as const;
 
 const plans = [
-  { audience:"FOR INDIVIDUALS", name:"Individual", price:"$10", desc:"For individual developers, creators and AI enthusiasts.", features:["1 project","2 concurrent executions","1 team member","1 communication channel","API and CLI access","7-day execution history"] },
-  { audience:"FOR PROFESSIONALS", name:"Professional", price:"$29", desc:"For freelancers, consultants, engineers and small studios.", features:["5 projects","10 concurrent executions","3 team members","1 communication channel","API, CLI and webhooks","Advanced model routing","30-day execution history"], featured:true },
-  { audience:"FOR ORGANIZATIONS", name:"Organization", price:"$79", desc:"For startups, engineering teams and growing businesses.", features:["20 projects","25 concurrent executions","10 team members","1 communication channel","Shared queues and workspaces","Permissions and audit logs","90-day execution history"] },
-  { audience:"FOR GROWING ENTERPRISES", name:"Organization Scale", price:"$149", desc:"For larger teams running production AI workflows.", features:["50 projects","50 concurrent executions","25 team members","1 communication channel","Advanced access controls","Centralized workspace management","180-day execution history"] },
-];
+  { audience: "FOR INDIVIDUALS", name: "Individual", price: "$10", desc: "For independent developers, creators and AI enthusiasts.", features: ["1 project", "2 concurrent executions", "1 team member", "1 communication channel", "API and CLI access", "7-day execution history"] },
+  { audience: "FOR PROFESSIONALS", name: "Professional", price: "$29", desc: "For freelancers, consultants, engineers and small studios.", features: ["5 projects", "10 concurrent executions", "3 team members", "1 communication channel", "API, CLI and webhooks", "Advanced model routing", "30-day execution history"], featured: true },
+  { audience: "FOR ORGANIZATIONS", name: "Organization", price: "$79", desc: "For startups, engineering teams and growing businesses.", features: ["20 projects", "25 concurrent executions", "10 team members", "1 communication channel", "Shared queues and workspaces", "Permissions and audit logs", "90-day execution history"] },
+  { audience: "FOR GROWING TEAMS", name: "Organization Scale", price: "$149", desc: "For larger teams running production AI workflows.", features: ["50 projects", "50 concurrent executions", "25 team members", "1 communication channel", "Advanced access controls", "Centralized workspace management", "180-day execution history"] }
+] as const;
 
 function Logo() {
   return <Link href="/" className="brand">XURELY<span>.</span><span className="brand-sub">TASKFLOW AI</span></Link>;
@@ -26,9 +36,9 @@ export default function HomePage() {
       <header className="shell nav">
         <Logo />
         <nav className="navlinks" aria-label="Main navigation">
-          <a href="#product">Product</a><a href="#workflow">How it works</a><a href="#pricing">Pricing</a><a href="#developers">Developers</a>
+          <a href="#product">Product</a><a href="#models">Models</a><Link href="/compare">Why Xurely</Link><Link href="/blog">Field notes</Link><a href="#pricing">Pricing</a>
         </nav>
-        <div style={{display:"flex",gap:9,alignItems:"center"}}>
+        <div className="nav-actions">
           <Link className="btn btn-secondary" href="/login">Sign in</Link>
           <Link className="btn btn-primary" href="/signup">Get started ↗</Link>
         </div>
@@ -37,72 +47,106 @@ export default function HomePage() {
       <section className="hero grid-bg">
         <div className="shell">
           <div className="eyebrow"><i className="dot"/> DURABLE AI EXECUTION INFRASTRUCTURE</div>
-          <h1>Your AI models. <span className="lime">Your rules.</span><br/>Execution that doesn&apos;t stop.</h1>
-          <p className="lead">Connect your own AI models. Assign tasks once. TaskFlow handles the queue, provider limits, recovery and background execution until the work is done.</p>
+          <h1>Your AI models.<br/><span className="lime">Your rules.</span> Work that keeps moving.</h1>
+          <p className="lead">A focused execution layer for persistent AI tasks. Bring your own provider accounts, keep model billing direct and manage your work from one place.</p>
           <div className="hero-actions">
-            <Link className="btn btn-primary" href="/signup">Start building ↗</Link>
-            <a className="btn btn-secondary" href="#product">Explore the platform</a>
+            <Link className="btn btn-primary" href="/signup?type=developer">For developers ↗</Link>
+            <Link className="btn btn-secondary" href="/signup?type=individual">For individuals</Link>
           </div>
-          <p className="small-note">From $10/month · Bring your own model accounts · No token markup</p>
+          <p className="small-note">Plans from $10/month · Your provider bills you directly · No token markup</p>
 
           <div className="console" aria-label="Illustrative TaskFlow dashboard preview">
             <div className="console-top">
-              <div><div className="console-title">⌘ taskflow / execution overview</div><span className="muted">Workspace / production</span></div>
-              <span className="status">● SYSTEM OPERATIONAL · SAMPLE DATA</span>
+              <div><div className="console-title">⌘ taskflow / execution overview</div><span className="muted">Workspace / illustrative preview</span></div>
+              <span className="status">● PRODUCT PREVIEW · SAMPLE DATA</span>
             </div>
             <div className="stats">
-              {[["04","Running"],["12","Queued"],["03","Waiting"],["27","Completed"]].map(([n,l])=><div className="stat" key={l}><strong>{n}</strong><span>{l}</span></div>)}
+              { [["04","Running"],["12","Queued"],["03","Waiting"],["27","Completed"]].map(([n,l]) => <div className="stat" key={l}><strong>{n}</strong><span>{l}</span></div>) }
             </div>
             <div className="console-grid">
               <div className="panel">
-                <h3 className="section-label">Active executions</h3>
-                {[["Research and analyse competitors","research-agent",72],["Build API integration","backend-project",46],["Generate technical documentation","docs-agent",88]].map(([name,project,p])=><div className="task" key={name as string}><div className="task-head"><span>{name}</span><span className="pill pill-ok">RUNNING</span></div><div className="task-meta"><span>{project}</span><span>{p}%</span></div><div className="progress"><i style={{width:`${p}%`}}/></div></div>)}
+                <h3 className="section-label">Example task queue</h3>
+                {[["Research and analyse competitors","research-agent",72],["Build API integration","backend-project",46],["Generate technical documentation","docs-agent",88]].map(([name,project,p]) => <div className="task" key={name as string}><div className="task-head"><span>{name}</span><span className="pill pill-ok">EXAMPLE</span></div><div className="task-meta"><span>{project}</span><span>{p}%</span></div><div className="progress"><i style={{width:\`\${p}%\`}}/></div></div>)}
               </div>
               <div className="panel">
-                <h3 className="section-label">Provider status</h3>
-                {[["OpenAI","AVAILABLE","pill-ok"],["Claude","RATE LIMITED","pill-warn"],["Gemini","AVAILABLE","pill-ok"],["Groq","WAITING","pill-warn"]].map(([n,s,c])=><div className="provider" key={n}><span>{n}</span><span className={`pill ${c}`}>{s}</span></div>)}
+                <h3 className="section-label">Example provider state</h3>
+                {[["OpenAI","AVAILABLE","pill-ok"],["Claude","RATE LIMITED","pill-warn"],["Gemini","AVAILABLE","pill-ok"],["Groq","WAITING","pill-warn"]].map(([n,s,c]) => <div className="provider" key={n}><span>{n}</span><span className={\`pill \${c}\`}>{s}</span></div>)}
                 <div style={{borderTop:"1px solid var(--line)",paddingTop:13,marginTop:8}}>
-                  <span className="muted">NEXT KNOWN REFRESH</span>
-                  <div style={{fontSize:25,fontWeight:850,color:"var(--lime)",marginTop:4}}>10:30 AM</div>
-                  <span className="muted">Claude · retry scheduled 10:32 AM</span>
+                  <span className="muted">RETRY TIMING</span>
+                  <div style={{fontSize:21,fontWeight:850,color:"var(--lime)",marginTop:4}}>Provider-aware</div>
+                  <span className="muted">Respect retry guidance and approved fallbacks</span>
                 </div>
               </div>
             </div>
           </div>
-          <p className="small-note" style={{marginTop:9}}>Illustrative dashboard. Execution metrics and provider statuses shown are sample data.</p>
+          <p className="small-note" style={{marginTop:9}}>Illustrative interface only. Queue counts, progress and provider states are sample data, not live execution metrics.</p>
+        </div>
+      </section>
+
+      <section className="provider-section shell" id="models">
+        <div className="provider-heading"><div className="eyebrow">BRING YOUR OWN MODEL</div><h2>Use the models you already trust.</h2><p>Provider names shown for planned integrations. Availability will be confirmed in the product as each adapter is released.</p></div>
+        <div className="provider-grid">
+          {providers.map((provider) => <div className="provider-card" key={provider.name}><div className="provider-logo"><img src={provider.icon} alt={\`\${provider.name} logo\`} /></div><div><strong>{provider.name}</strong><span>{provider.models}</span></div></div>)}
+        </div>
+        <p className="small-note provider-trademark-note">All provider names and logos are trademarks of their respective owners. Their appearance does not imply endorsement or a live integration.</p>
+      </section>
+
+      <section className="section shell signup-paths" id="start">
+        <div className="section-head"><div className="eyebrow">PICK YOUR STARTING POINT</div><h2>Simple for individuals. Flexible for developers.</h2><p>Choose a signup path that matches how you want to use TaskFlow. You can change your plan as your workload grows.</p></div>
+        <div className="path-grid">
+          <article className="path-card">
+            <div className="path-icon">{"</>"}</div><span className="path-kicker">BUILD WITH TASKFLOW</span><h3>I'm a developer</h3>
+            <p>Bring your own API keys, organise AI work by project and build around an execution layer that is designed for retries, checkpoints and provider choice.</p>
+            <ul><li>Developer-first setup</li><li>API and CLI-oriented plans</li><li>Clear separation of platform and model costs</li></ul>
+            <Link className="btn btn-primary" href="/signup?type=developer">Create developer account ↗</Link>
+          </article>
+          <article className="path-card path-card-alt">
+            <div className="path-icon">✳</div><span className="path-kicker">GET WORK OFF YOUR PLATE</span><h3>I'm an individual</h3>
+            <p>Start with a personal workspace. You do not need to design a workflow engine or manage infrastructure just to organise repeatable AI work.</p>
+            <ul><li>Personal workspace</li><li>Choose your preferred AI provider</li><li>Upgrade when your needs grow</li></ul>
+            <Link className="btn btn-secondary" href="/signup?type=individual">Create individual account ↗</Link>
+          </article>
         </div>
       </section>
 
       <section className="section shell" id="product">
-        <div className="section-head"><div className="eyebrow">THE EXECUTION CONTROL PLANE</div><h2>Stop babysitting your AI.</h2><p>TaskFlow sits between your instructions and the models doing the work. Your provider accounts stay yours. We keep execution organised and moving.</p></div>
-        <div className="cards">{features.map(([n,title,body])=><article className="feature" key={title}><div className="feature-icon">{n}</div><h3>{title}</h3><p>{body}</p></article>)}</div>
+        <div className="section-head"><div className="eyebrow">THE EXECUTION CONTROL PLANE</div><h2>Stop babysitting the workflow.</h2><p>TaskFlow is being built around the operational work that happens after you submit a prompt: state, retries, provider limits, approvals and clear outcomes.</p></div>
+        <div className="cards">{features.map(([n,title,body]) => <article className="feature" key={title}><div className="feature-icon">{n}</div><h3>{title}</h3><p>{body}</p></article>)}</div>
       </section>
 
-      <section className="section" id="workflow" style={{background:"#0e1310",borderTop:"1px solid var(--line)",borderBottom:"1px solid var(--line)"}}>
+      <section className="section workflow-band" id="workflow">
         <div className="shell">
-          <div className="section-head"><div className="eyebrow">HOW IT WORKS</div><h2>Assign once. Execute until done.</h2><p>Persistent execution means a task can survive quota limits, interrupted providers and closed browser tabs.</p></div>
-          <div className="steps">{[["01","Connect your providers","Add your own model keys and configure model order, fallback permissions and spending limits."],["02","Submit a task","Set the goal, context, priority and acceptance criteria through the web, chat, API or CLI."],["03","Let TaskFlow execute","Queue, checkpoint, classify provider failures and resume when a configured model is available."],["04","Get a concise digest","Receive completion summaries and daily queue/quota reports in WhatsApp or Telegram."]].map(([n,t,d])=><article className="step" key={n}><b>STEP {n}</b><h3>{t}</h3><p>{d}</p></article>)}</div>
+          <div className="section-head"><div className="eyebrow">HOW IT IS DESIGNED TO WORK</div><h2>Assign once. Execute until done.</h2><p>A clear workflow for work that may take longer than a single model response or browser session.</p></div>
+          <div className="steps">{[["01","Connect your providers","Add provider credentials securely and decide which providers are allowed for each task."],["02","Define the task","Set the goal, context, priority and acceptance criteria before execution."],["03","Track progress","Inspect checkpoints, retries, provider state and the task's full history."],["04","Review the outcome","Get a concise result summary, with the detailed run history available in your workspace."]].map(([n,t,d]) => <article className="step" key={n}><b>STEP {n}</b><h3>{t}</h3><p>{d}</p></article>)}</div>
         </div>
       </section>
 
-      <section className="section shell" id="developers">
-        <div className="section-head"><div className="eyebrow">BYO MODEL · BYO BILLING</div><h2>Your keys. Your providers. Your choice.</h2><p>Choose free or paid plans directly with your providers. TaskFlow manages orchestration; model usage is billed by the provider to you.</p></div>
-        <div className="cards">
-          {[["OpenAI","Official API credentials"],["Anthropic","Claude models"],["Google Gemini","Gemini API"],["Groq","Fast inference API"],["Mistral","Mistral API"],["OpenRouter","Multi-provider routing"]].map(([n,d])=><article className="feature" key={n}><div className="feature-icon">↗</div><h3>{n}</h3><p>{d}</p></article>)}
+      <section className="section shell">
+        <div className="comparison-teaser">
+          <div><div className="eyebrow">WHY XURELY</div><h2>Not another token bundle.</h2><p>Temporal, Inngest and Trigger.dev solve different durable-workflow problems. See where TaskFlow fits: customer-owned model accounts, direct provider billing and a simple monthly execution-infrastructure plan.</p></div>
+          <Link href="/compare" className="btn btn-primary">Compare Xurely ↗</Link>
         </div>
-        <p className="small-note" style={{textAlign:"center",marginTop:14}}>Provider logos and model availability will be confirmed as integrations are implemented. No credentials are collected in this landing-page preview.</p>
       </section>
 
-      <section className="section" id="pricing" style={{background:"#0e1310",borderTop:"1px solid var(--line)"}}>
+      <section className="section workflow-band" id="pricing">
         <div className="shell">
-          <div className="section-head"><div className="eyebrow">SIMPLE. PREDICTABLE. DEVELOPER-FRIENDLY.</div><h2>Pay for execution infrastructure.<br/><span className="lime">Pay your own providers for AI.</span></h2><p>Choose the capacity that fits you. One communication channel is included; each additional channel is $5/month.</p></div>
-          <div className="pricing">{plans.map(p=><article key={p.name} className={`price-card ${p.featured?"featured":""}`}><span className="plan-audience">{p.audience}</span><h3>{p.name}</h3><div className="price">{p.price}<small> /mo</small></div><p className="plan-desc">{p.desc}</p><ul>{p.features.map(f=><li key={f}>{f}</li>)}</ul><div className="addon">+ $5/month per additional channel</div><Link className={`btn ${p.featured?"btn-primary":"btn-secondary"}`} style={{marginTop:16}} href="/signup">Choose {p.name}</Link></article>)}</div>
+          <div className="section-head"><div className="eyebrow">SIMPLE. PREDICTABLE. DEVELOPER-FRIENDLY.</div><h2>Pay for execution infrastructure.<br/><span className="lime">Pay your own providers for AI.</span></h2><p>One communication channel is included in every plan. Each additional WhatsApp, Telegram, Slack or Discord channel is $5/month. The web dashboard is not a paid channel.</p></div>
+          <div className="pricing">{plans.map((p) => <article key={p.name} className={\`price-card \${"featured" in p && p.featured ? "featured" : ""}\`}><span className="plan-audience">{p.audience}</span><h3>{p.name}</h3><div className="price">{p.price}<small> /mo</small></div><p className="plan-desc">{p.desc}</p><ul>{p.features.map((f) => <li key={f}>{f}</li>)}</ul><div className="addon">+ $5/month per additional channel</div><Link className={\`btn \${"featured" in p && p.featured ? "btn-primary" : "btn-secondary"}\`} style={{marginTop:16}} href={\`/signup?type=\${p.name === "Individual" ? "individual" : "developer"}\`}>Choose {p.name}</Link></article>)}</div>
+          <p className="pricing-note">Plan limits describe the intended service tiers. Model-provider usage is separate and charged by the provider you connect. Fair-use limits apply to active execution capacity.</p>
         </div>
       </section>
 
-      <section className="section shell"><div className="cta"><h2>Your models. Your workflows. Always moving.</h2><p>Connect your providers and give your tasks a persistent execution layer.</p><Link href="/signup" className="btn">Get started with TaskFlow ↗</Link></div></section>
+      <section className="section shell" id="field-notes">
+        <div className="section-head"><div className="eyebrow">FIELD NOTES</div><h2>Build a better mental model for AI work.</h2><p>Short, practical reads from the Xurely team.</p></div>
+        <div className="blog-grid blog-preview-grid">
+          {blogPosts.map((post) => <article className="blog-card" key={post.slug}><div className="blog-card-top"><span className="blog-category">{post.category}</span><span className="muted">{post.readTime}</span></div><h3><Link href={\`/blog/\${post.slug}\`}>{post.title}</Link></h3><p>{post.excerpt}</p><div className="blog-card-bottom"><span>{post.publishedAt}</span><Link className="text-link" href={\`/blog/\${post.slug}\`}>Read ↗</Link></div></article>)}
+        </div>
+        <div className="center-action"><Link className="btn btn-secondary" href="/blog">Explore all field notes ↗</Link></div>
+      </section>
 
-      <footer className="shell footer"><Logo/><span>© {new Date().getFullYear()} Xurely. Get it done.</span><span>Durable AI execution infrastructure.</span></footer>
+      <section className="section shell"><div className="cta"><h2>Your models. Your workflows. Your rules.</h2><p>Choose a starting point and get your TaskFlow workspace set up.</p><div className="cta-actions"><Link href="/signup?type=developer" className="btn">I'm a developer ↗</Link><Link href="/signup?type=individual" className="btn">I'm an individual ↗</Link></div></div></section>
+
+      <footer className="shell footer"><Logo/><span>© {new Date().getFullYear()} Xurely. Get it done.</span><div className="footer-links"><Link href="/compare">Why Xurely</Link><Link href="/blog">Field notes</Link><a href="mailto:hello@xurely.co">Contact</a></div></footer>
     </main>
   );
 }
