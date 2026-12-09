@@ -5,7 +5,9 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 
-export default function AuthForm({ mode }: { mode: "login" | "signup" }) {
+type AccountType = "developer" | "individual";
+
+export default function AuthForm({ mode, accountType = "individual" }: { mode: "login" | "signup"; accountType?: AccountType }) {
   const router = useRouter();
   const [email,setEmail] = useState("");
   const [password,setPassword] = useState("");
@@ -14,6 +16,8 @@ export default function AuthForm({ mode }: { mode: "login" | "signup" }) {
   const [message,setMessage] = useState("");
   const [busy,setBusy] = useState(false);
 
+  const isDeveloper = accountType === "developer";
+
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault(); setError(""); setMessage(""); setBusy(true);
     try {
@@ -21,7 +25,16 @@ export default function AuthForm({ mode }: { mode: "login" | "signup" }) {
       if (!supabase) throw new Error("Supabase is not configured yet. Add the environment variables and redeploy.");
       if (mode === "signup") {
         const { data, error } = await supabase.auth.signUp({
-          email, password, options: { data: { full_name: name }, emailRedirectTo: `${window.location.origin}/auth/callback` }
+          email,
+          password,
+          options: {
+            data: {
+              full_name: name,
+              account_type: accountType,
+              signup_source: "taskflow_website"
+            },
+            emailRedirectTo: \`\${window.location.origin}/auth/callback\`
+          }
         });
         if (error) throw error;
         if (!data.session) {
@@ -41,8 +54,9 @@ export default function AuthForm({ mode }: { mode: "login" | "signup" }) {
 
   return <main className="auth-wrap"><section className="auth-card">
     <Link href="/" className="brand">XURELY<span>.</span><span className="brand-sub">TASKFLOW AI</span></Link>
-    <h1 style={{fontSize:30,margin:"30px 0 8px"}}>{mode === "signup" ? "Create your workspace" : "Welcome back"}</h1>
-    <p className="muted">{mode === "signup" ? "Start with your own models and execution queue." : "Sign in to manage your executions."}</p>
+    <h1 style={{fontSize:30,margin:"30px 0 8px"}}>{mode === "signup" ? (isDeveloper ? "Create your developer account" : "Create your personal account") : "Welcome back"}</h1>
+    <p className="muted">{mode === "signup" ? (isDeveloper ? "A workspace for developers building with their own AI providers." : "A personal workspace for organising your AI-powered work.") : "Sign in to manage your executions."}</p>
+    {mode === "signup" && <div className="account-type-switch" aria-label="Choose account type"><Link className={isDeveloper ? "account-type-option selected" : "account-type-option"} href="/signup?type=developer">Developer</Link><Link className={!isDeveloper ? "account-type-option selected" : "account-type-option"} href="/signup?type=individual">Individual</Link></div>}
     <form onSubmit={submit}>
       {mode === "signup" && <div className="field"><label htmlFor="name">Your name</label><input id="name" value={name} onChange={e=>setName(e.target.value)} autoComplete="name" required /></div>}
       <div className="field"><label htmlFor="email">Email</label><input id="email" type="email" value={email} onChange={e=>setEmail(e.target.value)} autoComplete="email" required /></div>
