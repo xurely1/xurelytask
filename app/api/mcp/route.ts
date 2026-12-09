@@ -221,11 +221,8 @@ export async function POST(request: NextRequest) {
 }
 
 export async function GET() {
-  return NextResponse.json({
-    service: "TaskFlow MCP",
-    transport: "streamable-http",
-    endpoint: "/api/mcp",
-    authentication: "TaskFlow workspace API key",
-    status: "ready",
+  return new NextResponse(null, {
+    status: 405,
+    headers: { Allow: "POST" },
   });
 }
