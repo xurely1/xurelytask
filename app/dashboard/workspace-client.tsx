@@ -453,12 +453,12 @@ export default function TaskFlowWorkspace({
               <div className="mvp-connection-grid">
                 <article className="mvp-connection"><span className="mvp-connection-mark">BYOK</span><h3>Model providers</h3><p>Use your own model-provider account and API credentials. Provider billing stays between you and that provider.</p><span className="mvp-planned">Provider adapters expand over time</span></article>
                 <article className="mvp-connection"><span className="mvp-connection-mark">API</span><h3>Business APIs</h3><p>Bring your own credentials and permissions for Jira, Linear, Shopify, WooCommerce, calendars and other services.</p><span className="mvp-planned">Customer-owned APIs</span></article>
-                <article className="mvp-connection"><span className="mvp-connection-mark">MCP</span><h3>OpenClaw</h3><p>Connect your self-hosted OpenClaw Gateway to TaskFlow's remote MCP endpoint using a workspace-scoped TaskFlow key.</p><span className="mvp-live">MCP endpoint available on this build</span></article>
+                <article className="mvp-connection"><span className="mvp-connection-mark">MCP</span><h3>OpenClaw</h3><p>Connect your self-hosted OpenClaw Gateway to TaskFlow&apos;s remote MCP endpoint using a workspace-scoped TaskFlow key.</p><span className="mvp-live">MCP endpoint available on this build</span></article>
               </div>
 
               <section className="mvp-api-key-panel">
                 <div className="mvp-panel-head"><div><span className="mvp-kicker">TASKFLOW MCP ACCESS</span><h2 className="section-label">Workspace API keys</h2></div><span className="status">{apiTokens.filter((item) => !item.revoked_at).length} ACTIVE</span></div>
-                <p className="mvp-footnote">Create a key for your OpenClaw connection. It can access only this workspace's daily brief, tasks, reminders and shopping lists. The secret is shown once and stored as a one-way hash.</p>
+                <p className="mvp-footnote">Create a key for your OpenClaw connection. It can access only this workspace&apos;s daily brief, tasks, reminders and shopping lists. The secret is shown once and stored as a one-way hash.</p>
                 <form className="mvp-inline-form" onSubmit={(event) => void createApiToken(event)}>
                   <input value={apiTokenName} onChange={(event) => setApiTokenName(event.target.value)} placeholder="Key label (e.g. OpenClaw home)" aria-label="API key label" maxLength={80} required />
                   <button className="btn btn-primary" disabled={tokenBusy}>Create API key</button>
@@ -473,7 +473,7 @@ export default function TaskFlowWorkspace({
               <section className="mvp-api-key-panel">
                 <div className="mvp-panel-head"><div><span className="mvp-kicker">OPENCLAW SETUP</span><h2 className="section-label">Connect the TaskFlow MCP server</h2></div></div>
                 <ol className="mvp-setup-steps">
-                  <li>Create a TaskFlow API key above. Copy it once and keep it in your OpenClaw host's secret store or environment.</li>
+                  <li>Create a TaskFlow API key above. Copy it once and keep it in your OpenClaw host&apos;s secret store or environment.</li>
                   <li>In OpenClaw, add a remote MCP server using Streamable HTTP. Keep the bearer value in an environment variable named <code>TASKFLOW_API_KEY</code>, not in a shared or committed config file.</li>
                   <li>Run <code>openclaw mcp doctor taskflow --probe</code> to confirm the server and its tools are reachable.</li>
                 </ol>
@@ -481,7 +481,7 @@ export default function TaskFlowWorkspace({
                 <div className="mvp-config-actions"><button className="btn btn-secondary" type="button" onClick={() => void copyText(openClawConfig, "OpenClaw MCP config copied.")}>Copy OpenClaw config</button><span className="mvp-footnote">Endpoint: https://taskflow.xurely.co/api/mcp</span></div>
               </section>
 
-              <div className="mvp-security-note"><strong>Security and cost boundaries</strong><p>This key is not your OpenClaw Gateway token. It grants only the TaskFlow workspace actions listed above and can be revoked here. OpenClaw is open-source software you host and operate; you remain responsible for your model-provider account, hosting, messaging channels and external API charges. Store the TaskFlow key using OpenClaw's supported secret/environment handling.</p></div>
+              <div className="mvp-security-note"><strong>Security and cost boundaries</strong><p>This key is not your OpenClaw Gateway token. It grants only the TaskFlow workspace actions listed above and can be revoked here. OpenClaw is open-source software you host and operate; you remain responsible for your model-provider account, hosting, messaging channels and external API charges. Store the TaskFlow key using OpenClaw&apos;s supported secret/environment handling.</p></div>
               <p className="mvp-footnote">MCP tools currently manage TaskFlow records only. They do not call Jira, Shopify, calendar, clinical or legal APIs. Clinic and legal packs remain administrative templates, not professional advice or automated professional decisions.</p>
             </div>}
           </>
