@@ -66,11 +66,11 @@ export default function HomePage() {
             <div className="console-grid">
               <div className="panel">
                 <h3 className="section-label">Example task queue</h3>
-                {[["Research and analyse competitors","research-agent",72],["Build API integration","backend-project",46],["Generate technical documentation","docs-agent",88]].map(([name,project,p]) => <div className="task" key={name as string}><div className="task-head"><span>{name}</span><span className="pill pill-ok">EXAMPLE</span></div><div className="task-meta"><span>{project}</span><span>{p}%</span></div><div className="progress"><i style={{width:\`\${p}%\`}}/></div></div>)}
+                {[["Research and analyse competitors","research-agent",72],["Build API integration","backend-project",46],["Generate technical documentation","docs-agent",88]].map(([name,project,p]) => <div className="task" key={name as string}><div className="task-head"><span>{name}</span><span className="pill pill-ok">EXAMPLE</span></div><div className="task-meta"><span>{project}</span><span>{p}%</span></div><div className="progress"><i style={{width:`${p}%`}}/></div></div>)}
               </div>
               <div className="panel">
                 <h3 className="section-label">Example provider state</h3>
-                {[["OpenAI","AVAILABLE","pill-ok"],["Claude","RATE LIMITED","pill-warn"],["Gemini","AVAILABLE","pill-ok"],["Groq","WAITING","pill-warn"]].map(([n,s,c]) => <div className="provider" key={n}><span>{n}</span><span className={\`pill \${c}\`}>{s}</span></div>)}
+                {[["OpenAI","AVAILABLE","pill-ok"],["Claude","RATE LIMITED","pill-warn"],["Gemini","AVAILABLE","pill-ok"],["Groq","WAITING","pill-warn"]].map(([n,s,c]) => <div className="provider" key={n}><span>{n}</span><span className={`pill ${c}`}>{s}</span></div>)}
                 <div style={{borderTop:"1px solid var(--line)",paddingTop:13,marginTop:8}}>
                   <span className="muted">RETRY TIMING</span>
                   <div style={{fontSize:21,fontWeight:850,color:"var(--lime)",marginTop:4}}>Provider-aware</div>
@@ -86,7 +86,7 @@ export default function HomePage() {
       <section className="provider-section shell" id="models">
         <div className="provider-heading"><div className="eyebrow">BRING YOUR OWN MODEL</div><h2>Use the models you already trust.</h2><p>Provider names shown for planned integrations. Availability will be confirmed in the product as each adapter is released.</p></div>
         <div className="provider-grid">
-          {providers.map((provider) => <div className="provider-card" key={provider.name}><div className="provider-logo"><img src={provider.icon} alt={\`\${provider.name} logo\`} /></div><div><strong>{provider.name}</strong><span>{provider.models}</span></div></div>)}
+          {providers.map((provider) => <div className="provider-card" key={provider.name}><div className="provider-logo"><img src={provider.icon} alt={`${provider.name} logo`} /></div><div><strong>{provider.name}</strong><span>{provider.models}</span></div></div>)}
         </div>
         <p className="small-note provider-trademark-note">All provider names and logos are trademarks of their respective owners. Their appearance does not imply endorsement or a live integration.</p>
       </section>
@@ -131,7 +131,7 @@ export default function HomePage() {
       <section className="section workflow-band" id="pricing">
         <div className="shell">
           <div className="section-head"><div className="eyebrow">SIMPLE. PREDICTABLE. DEVELOPER-FRIENDLY.</div><h2>Pay for execution infrastructure.<br/><span className="lime">Pay your own providers for AI.</span></h2><p>One communication channel is included in every plan. Each additional WhatsApp, Telegram, Slack or Discord channel is $5/month. The web dashboard is not a paid channel.</p></div>
-          <div className="pricing">{plans.map((p) => <article key={p.name} className={\`price-card \${"featured" in p && p.featured ? "featured" : ""}\`}><span className="plan-audience">{p.audience}</span><h3>{p.name}</h3><div className="price">{p.price}<small> /mo</small></div><p className="plan-desc">{p.desc}</p><ul>{p.features.map((f) => <li key={f}>{f}</li>)}</ul><div className="addon">+ $5/month per additional channel</div><Link className={\`btn \${"featured" in p && p.featured ? "btn-primary" : "btn-secondary"}\`} style={{marginTop:16}} href={\`/signup?type=\${p.name === "Individual" ? "individual" : "developer"}\`}>Choose {p.name}</Link></article>)}</div>
+          <div className="pricing">{plans.map((p) => <article key={p.name} className={`price-card ${"featured" in p && p.featured ? "featured" : ""}`}><span className="plan-audience">{p.audience}</span><h3>{p.name}</h3><div className="price">{p.price}<small> /mo</small></div><p className="plan-desc">{p.desc}</p><ul>{p.features.map((f) => <li key={f}>{f}</li>)}</ul><div className="addon">+ $5/month per additional channel</div><Link className={`btn ${"featured" in p && p.featured ? "btn-primary" : "btn-secondary"}`} style={{marginTop:16}} href={`/signup?type=${p.name === "Individual" ? "individual" : "developer"}`}>Choose {p.name}</Link></article>)}</div>
           <p className="pricing-note">Plan limits describe the intended service tiers. Model-provider usage is separate and charged by the provider you connect. Fair-use limits apply to active execution capacity.</p>
         </div>
       </section>
@@ -139,7 +139,7 @@ export default function HomePage() {
       <section className="section shell" id="field-notes">
         <div className="section-head"><div className="eyebrow">FIELD NOTES</div><h2>Build a better mental model for AI work.</h2><p>Short, practical reads from the Xurely team.</p></div>
         <div className="blog-grid blog-preview-grid">
-          {blogPosts.map((post) => <article className="blog-card" key={post.slug}><div className="blog-card-top"><span className="blog-category">{post.category}</span><span className="muted">{post.readTime}</span></div><h3><Link href={\`/blog/\${post.slug}\`}>{post.title}</Link></h3><p>{post.excerpt}</p><div className="blog-card-bottom"><span>{post.publishedAt}</span><Link className="text-link" href={\`/blog/\${post.slug}\`}>Read ↗</Link></div></article>)}
+          {blogPosts.map((post) => <article className="blog-card" key={post.slug}><div className="blog-card-top"><span className="blog-category">{post.category}</span><span className="muted">{post.readTime}</span></div><h3><Link href={`/blog/${post.slug}`}>{post.title}</Link></h3><p>{post.excerpt}</p><div className="blog-card-bottom"><span>{post.publishedAt}</span><Link className="text-link" href={`/blog/${post.slug}`}>Read ↗</Link></div></article>)}
         </div>
         <div className="center-action"><Link className="btn btn-secondary" href="/blog">Explore all field notes ↗</Link></div>
       </section>
