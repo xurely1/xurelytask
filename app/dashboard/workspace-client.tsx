@@ -326,7 +326,7 @@ export default function TaskFlowWorkspace({
               </section>
               <section className="panel"><span className="mvp-kicker">YOUR REMINDERS</span><h2 className="section-label">Scheduled and completed</h2>
                 {reminders.map((reminder) => <ReminderRow key={reminder.id} reminder={reminder} onComplete={() => void completeReminder(reminder)} />)}
-                {reminders.length === 0 && <p className="muted">You haven't added a reminder yet.</p>}
+                {reminders.length === 0 && <p className="muted">You haven&apos;t added a reminder yet.</p>}
               </section>
             </div>}
 
