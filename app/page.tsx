@@ -20,7 +20,7 @@ const providers = [
 ] as const;
 
 const plans = [
-  { audience: "FOR INDIVIDUALS", name: "Individual", price: "$10", desc: "For independent developers, creators and AI enthusiasts.", features: ["1 project", "2 concurrent executions", "1 team member", "1 communication channel", "API and CLI access", "7-day execution history"] },
+  { audience: "FOR INDIVIDUALS", name: "Individual", price: "$10", desc: "For independent developers, creators and AI enthusiasts.", features: ["1 project", "2 concurrent executions", "1 team member", "1 communication channel", "Daily brief, reminders and shopping lists", "API and CLI access", "7-day execution history"] },
   { audience: "FOR PROFESSIONALS", name: "Professional", price: "$29", desc: "For freelancers, consultants, engineers and small studios.", features: ["5 projects", "10 concurrent executions", "3 team members", "1 communication channel", "API, CLI and webhooks", "Advanced model routing", "30-day execution history"], featured: true },
   { audience: "FOR ORGANIZATIONS", name: "Organization", price: "$79", desc: "For startups, engineering teams and growing businesses.", features: ["20 projects", "25 concurrent executions", "10 team members", "1 communication channel", "Shared queues and workspaces", "Permissions and audit logs", "90-day execution history"] },
   { audience: "FOR GROWING TEAMS", name: "Organization Scale", price: "$149", desc: "For larger teams running production AI workflows.", features: ["50 projects", "50 concurrent executions", "25 team members", "1 communication channel", "Advanced access controls", "Centralized workspace management", "180-day execution history"] }
@@ -36,7 +36,7 @@ export default function HomePage() {
       <header className="shell nav">
         <Logo />
         <nav className="navlinks" aria-label="Main navigation">
-          <a href="#product">Product</a><a href="#models">Models</a><Link href="/compare">Why Xurely</Link><Link href="/blog">Field notes</Link><a href="#pricing">Pricing</a>
+          <a href="#product">Product</a><a href="#use-cases">Use cases</a><a href="#models">Models</a><Link href="/compare">Why Xurely</Link><Link href="/blog">Field notes</Link><a href="#pricing">Pricing</a>
         </nav>
         <div className="nav-actions">
           <Link className="btn btn-secondary" href="/login">Sign in</Link>
@@ -107,6 +107,19 @@ export default function HomePage() {
             <Link className="btn btn-secondary" href="/signup?type=individual">Create individual account ↗</Link>
           </article>
         </div>
+      </section>
+
+      <section className="section shell" id="use-cases">
+        <div className="section-head"><div className="eyebrow">START WITH THE WORK YOU ALREADY DO</div><h2>One execution layer. Everyday life and professional operations.</h2><p>Choose a starter workflow pack. TaskFlow keeps the tasks, due dates and operational context together while you connect the APIs and services you already use.</p></div>
+        <div className="cards">
+          <article className="feature"><div className="feature-icon">01</div><h3>Individuals</h3><p>Daily in-app brief, tasks, reminders, recurring personal admin and shopping lists. These core workspace features are available in the MVP.</p></article>
+          <article className="feature"><div className="feature-icon">02</div><h3>Product Managers</h3><p>Sprint follow-ups, blockers, customer feedback actions and release-readiness checklists. Jira, Linear and other APIs remain customer-connected integrations.</p></article>
+          <article className="feature"><div className="feature-icon">03</div><h3>E-commerce teams</h3><p>Store-health checklists, inventory and catalogue follow-ups, payment incident tracking and deployment tasks. Store APIs are supplied by the customer.</p></article>
+          <article className="feature"><div className="feature-icon">04</div><h3>Clinics</h3><p>Non-clinical appointment administration, staff operations and follow-up checklists. No diagnosis, treatment recommendations or patient-data integrations in this MVP.</p></article>
+          <article className="feature"><div className="feature-icon">05</div><h3>Lawyers</h3><p>Matter checklists, calendar deadlines and document follow-ups. TaskFlow provides operational workflow support only—not legal advice, filings or legal research.</p></article>
+          <article className="feature"><div className="feature-icon">06</div><h3>Bring your own APIs</h3><p>TaskFlow supplies the orchestration layer. You own the API accounts, credentials, usage charges and permissions for the services you connect.</p></article>
+        </div>
+        <p className="small-note" style={{textAlign:"center",marginTop:16}}>Professional workflow packs are starter templates. External API sync, scheduled notifications and autonomous execution are not represented as live features.</p>
       </section>
 
       <section className="section shell" id="product">
