@@ -1,44 +1,85 @@
-# OpenClaw integration direction
+# TaskFlow remote MCP connection for OpenClaw
 
-## What OpenClaw is
+## Architecture
 
-OpenClaw is a self-hosted, MIT-licensed agent gateway. The software is free to run, but the model provider, hosting, messaging services and any external APIs configured by the customer can still have their own costs.
+TaskFlow exposes a stateless remote MCP server at:
 
-Official project: https://github.com/openclaw/openclaw  
-Official docs: https://docs.openclaw.ai/
+`https://taskflow.xurely.co/api/mcp`
 
-## TaskFlow's role
+OpenClaw connects to the remote server using Streamable HTTP. TaskFlow remains the system of record for workspace tasks, reminders, shopping lists and daily briefs. OpenClaw is an optional customer-operated agent runtime; it is not required to use the TaskFlow web workspace.
 
-TaskFlow remains the persistent execution and operations layer:
-- workspace-scoped tasks, reminders and shopping lists;
-- durable task state, history and reporting;
-- workflow packs for individuals, product managers, e-commerce operations, clinic administration and legal operations;
-- customer-owned provider and business API connections.
+## What the TaskFlow key grants
 
-OpenClaw is an optional, customer-operated agent runtime. It is not a mandatory dependency and TaskFlow will not resell model tokens or third-party API usage.
+A workspace owner or administrator creates a key in Dashboard → Connections. The raw key is shown once. TaskFlow stores only its SHA-256 hash, records its label/scopes/last use, and supports revocation.
+
+The current key scopes are:
+- `brief:read`
+- `tasks:read` and `tasks:write`
+- `reminders:read` and `reminders:write`
+- `shopping:read` and `shopping:write`
+
+MCP tools can:
+- read the daily operations brief;
+- list, create and complete tasks;
+- list, create and complete reminders (including the next occurrence for recurring reminders);
+- list/create shopping lists, list items, add items and mark them purchased.
+
+The key is restricted to one TaskFlow workspace. It does not grant database access, arbitrary SQL, shell/terminal execution, access to other workspaces, or access to the customer's OpenClaw Gateway.
+
+## OpenClaw setup
+
+Set `TASKFLOW_API_KEY` in the environment of the OpenClaw Gateway process using the secret mechanism for that installation. Do not commit the value in a shared config file.
+
+Add a remote MCP server under `mcp.servers`:
+
+```json5
+{
+  mcp: {
+    servers: {
+      taskflow: {
+        url: "https://taskflow.xurely.co/api/mcp",
+        transport: "streamable-http",
+        enabled: true,
+        headers: {
+          Authorization: "Bearer ${TASKFLOW_API_KEY}",
+        },
+        toolFilter: {
+          include: ["taskflow_*"],
+        },
+      },
+    },
+  },
+}
+```
+
+Then check the connection from the Gateway installation:
+
+```bash
+openclaw mcp doctor taskflow --probe
+```
+
+OpenClaw supports remote Streamable HTTP MCP servers, custom authorization headers and tool filters under `mcp.servers`. See the [OpenClaw MCP connection guide](https://docs.openclaw.ai/tools/mcp) and [transport reference](https://docs.openclaw.ai/cli/mcp/transports).
+
+## Cost and account ownership
+
+OpenClaw is open-source software that customers self-host. The customer remains responsible for:
+- hosting and operating the OpenClaw Gateway;
+- model-provider accounts, API keys and token charges;
+- messaging channels and any charges those services apply;
+- credentials and permissions for external APIs such as Jira, Linear, Shopify or calendar services.
+
+TaskFlow provides the workspace, orchestration layer and scoped TaskFlow MCP endpoint. It does not bundle or resell third-party API usage.
 
 ## Security boundary
 
-Do not paste a personal OpenClaw Gateway token into the TaskFlow browser UI. OpenClaw documents that bearer authentication for its Gateway HTTP APIs is operator-level access, not a narrow per-task permission. A leaked token could therefore grant broad control over the customer's Gateway.
+Do not ask customers to paste their personal OpenClaw Gateway bearer token into TaskFlow. OpenClaw's Gateway bearer credential is a high-privilege operator credential. The MCP connection uses a separate TaskFlow-issued, workspace-scoped key which customers can revoke in TaskFlow.
 
-The supported integration design should be a customer-run bridge (or a dedicated, restricted Gateway) that:
-1. runs in the customer's own environment;
-2. initiates an outbound, authenticated connection to TaskFlow;
-3. receives only the workspace-scoped actions the customer has approved;
-4. exposes a limited set of TaskFlow operations to the OpenClaw agent;
-5. keeps the customer's model credentials, business API keys and Gateway credentials under their control.
+The endpoint's allowlist is intentionally limited to TaskFlow's own task/reminder/shopping/brief records. Do not add arbitrary SQL, shell tools, external service writes, or clinical/legal decision actions to this key.
 
-Avoid making a private Gateway reachable from the public internet. Use private ingress or an authenticated tunnel, pairing/allowlists for chat channels, and least-privilege tool policies. Review the OpenClaw security guide before connecting any channel or tool.
+## MVP boundaries
 
-## MVP status
-
-The TaskFlow MVP currently provides native workspace tasks, task due dates, in-app reminders, shopping lists and a data-backed daily operations brief. The OpenClaw connector is shown as planned, not live. The bridge, per-workspace scoped credentials, approval controls and production connection health checks must be implemented before it is advertised as connected.
-
-## Initial tool scope for the bridge
-
-- create/list/complete workspace tasks;
-- create/list/complete reminders;
-- create/list/check off shopping-list items;
-- read a daily brief.
-
-The bridge should not expose raw database access, arbitrary SQL, shell execution, legal advice, medical decision-making or unreviewed external writes.
+- The Personal pack includes native tasks, due dates, in-app daily brief, reminders/recurrence and shopping lists.
+- Product Manager, E-commerce, Clinic Operations and Legal Operations are workflow templates/checklists, not live vendor API integrations.
+- The remote MCP tools manage TaskFlow data only. External APIs remain customer-owned and require separate adapters and scopes before TaskFlow can call them.
+- Clinic workflows are non-clinical administration only; legal workflows are operational checklists/deadlines only.
+- Daily summaries currently appear in the web workspace and can be read through MCP. Scheduled email/chat/push delivery still requires a background notification worker.
