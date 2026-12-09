@@ -176,8 +176,28 @@ export default function TaskFlowWorkspace({
 
   async function completeReminder(reminder: Reminder) {
     if (!supabase) return;
-    const { error: updateError } = await supabase.from("reminders").update({ status: "completed" }).eq("id", reminder.id).eq("workspace_id", workspaceId);
-    if (updateError) setError(updateError.message); else await loadWorkspace();
+    if (reminder.recurrence_rule) {
+      const nextDue = new Date(reminder.due_at);
+      const anchor = new Date();
+      let attempts = 0;
+      while (nextDue.getTime() <= anchor.getTime() && attempts < 120) {
+        if (reminder.recurrence_rule === "daily") nextDue.setDate(nextDue.getDate() + 1);
+        if (reminder.recurrence_rule === "weekly") nextDue.setDate(nextDue.getDate() + 7);
+        if (reminder.recurrence_rule === "monthly") {
+          const day = nextDue.getDate();
+          nextDue.setDate(1);
+          nextDue.setMonth(nextDue.getMonth() + 1);
+          const lastDay = new Date(nextDue.getFullYear(), nextDue.getMonth() + 1, 0).getDate();
+          nextDue.setDate(Math.min(day, lastDay));
+        }
+        attempts += 1;
+      }
+      const { error: updateError } = await supabase.from("reminders").update({ due_at: nextDue.toISOString(), status: "scheduled" }).eq("id", reminder.id).eq("workspace_id", workspaceId);
+      if (updateError) setError(updateError.message); else { setNotice("Recurring reminder completed and moved to its next date."); await loadWorkspace(); }
+    } else {
+      const { error: updateError } = await supabase.from("reminders").update({ status: "completed" }).eq("id", reminder.id).eq("workspace_id", workspaceId);
+      if (updateError) setError(updateError.message); else await loadWorkspace();
+    }
   }
 
   async function createList(event: FormEvent<HTMLFormElement>) {
