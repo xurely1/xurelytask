@@ -125,7 +125,7 @@ set search_path = public, private, pg_temp
 as $$
 declare
   v_uid uuid := auth.uid();
-  v_revoked boolean := false;
+  v_rows bigint := 0;
 begin
   if v_uid is null then
     raise exception 'authentication_required' using errcode='42501';
@@ -142,8 +142,8 @@ begin
           where m.workspace_id=w.id and m.user_id=v_uid and m.role in ('owner','admin')
         ))
     );
-  get diagnostics v_revoked = row_count;
-  return jsonb_build_object('revoked',v_revoked);
+  get diagnostics v_rows = row_count;
+  return jsonb_build_object('revoked',v_rows > 0);
 end;
 $$;
 
@@ -234,7 +234,8 @@ begin
       'tasks_due_today',(select count(*) from public.tasks t where t.workspace_id=v_token.workspace_id and t.status not in ('completed','cancelled') and t.due_at>=v_day_start and t.due_at<v_day_end),
       'overdue_tasks',(select count(*) from public.tasks t where t.workspace_id=v_token.workspace_id and t.status not in ('completed','cancelled') and t.due_at<v_day_start),
       'completed_today',(select count(*) from public.tasks t where t.workspace_id=v_token.workspace_id and t.completed_at>=v_day_start and t.completed_at<v_day_end),
-      'reminders_due_today',(select count(*) from public.reminders r where r.workspace_id=v_token.workspace_id and r.status='scheduled' and r.due_at<v_day_end),
+      'reminders_due_today',(select count(*) from public.reminders r where r.workspace_id=v_token.workspace_id and r.status='scheduled' and r.due_at>=v_day_start and r.due_at<v_day_end),
+      'overdue_reminders',(select count(*) from public.reminders r where r.workspace_id=v_token.workspace_id and r.status='scheduled' and r.due_at<v_day_start),
       'open_tasks',(select count(*) from public.tasks t where t.workspace_id=v_token.workspace_id and t.status not in ('completed','cancelled')),
       'generated_at',now()
     );
