@@ -206,3 +206,29 @@ h1{font-size:clamp(42px,7vw,76px);letter-spacing:-.065em;line-height:.99;margin:
 .mvp-security-note p{font-size:10px;line-height:1.7;color:#d0c3aa;margin:6px 0 0}
 @media(max-width:850px){.mvp-grid-2{grid-template-columns:1fr}.mvp-connection-grid{grid-template-columns:1fr}}
 @media(max-width:560px){.mvp-pack-bar{align-items:flex-start;flex-direction:column}.mvp-pack-bar select{width:100%}.mvp-stats{grid-template-columns:repeat(2,1fr)}.mvp-inline-form{align-items:stretch;flex-direction:column}.mvp-inline-form input[type=datetime-local]{width:100%}.mvp-stacked-form{flex-direction:column}.mvp-connection-grid{grid-template-columns:1fr}.mvp-panel-head{align-items:flex-start}}
+
+
+/* TaskFlow scoped API keys + OpenClaw MCP setup */
+.mvp-live{font-size:9px;color:var(--lime);letter-spacing:.03em}
+.mvp-api-key-panel{margin-top:18px;padding:17px;border:1px solid var(--line);border-radius:11px;background:#0e1410}
+.mvp-api-key-panel .mvp-panel-head{margin-bottom:5px}
+.mvp-api-key-panel .mvp-footnote{margin-top:8px}
+.mvp-token-list{margin-top:14px}
+.mvp-token-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.mvp-token-row>div{display:grid;gap:5px;min-width:0}
+.mvp-token-row strong{font-size:11px;overflow-wrap:anywhere}
+.mvp-token-row span{font-size:9px;color:#a8b4a7;line-height:1.55;overflow-wrap:anywhere}
+.mvp-token-row small{font-size:9px;color:#778277}
+.mvp-created-key{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:13px;margin-top:12px;border:1px solid #637d48;border-radius:9px;background:#172116}
+.mvp-created-key>div{display:grid;gap:4px}
+.mvp-created-key strong{font-size:11px;color:var(--lime)}
+.mvp-created-key span{font-size:9px;color:#a6b29f}
+.mvp-created-key code{grid-column:1 / -1;display:block;padding:10px;border-radius:7px;background:#090d0b;color:#e5f4d8;font-size:11px;overflow-wrap:anywhere;user-select:all}
+.mvp-created-key .btn{grid-column:1 / -1;justify-self:start}
+.mvp-setup-steps{margin:14px 0;padding-left:21px;display:grid;gap:9px;color:#c6d0c3;font-size:10px;line-height:1.7}
+.mvp-setup-steps code{font-size:10px;color:var(--lime)}
+.mvp-config{margin:14px 0 0;padding:14px;border:1px solid var(--line);border-radius:8px;background:#070b09;overflow:auto;white-space:pre;font-size:10px;line-height:1.7;color:#dce8d7}
+.mvp-config code{font:inherit}
+.mvp-config-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mvp-config-actions .mvp-footnote{margin:8px 0}
+@media(max-width:560px){.mvp-created-key{grid-template-columns:1fr}.mvp-created-key code,.mvp-created-key .btn{grid-column:1}.mvp-token-row{align-items:flex-start}.mvp-config{font-size:9px}}
