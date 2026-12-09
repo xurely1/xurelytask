@@ -86,8 +86,7 @@ begin
   if v_uid is null then
     raise exception 'authentication_required' using errcode='42501';
   end if;
-  if v_name = '' or p_token_hash is null or p_token_hash !~ '^[0-9a-f]{64}
-    raise exception 'invalid_token_request' using errcode='22023';
+  if v_name = '' or p_token_hash is null or p_token_hash !~ '^[0-9a-f]{64}    raise exception 'invalid_token_request' using errcode='22023';
   end if;
   if p_scopes is null or cardinality(p_scopes)=0 or not (p_scopes <@ v_allowed) then
     raise exception 'invalid_scopes' using errcode='22023';
