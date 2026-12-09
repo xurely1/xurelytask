@@ -42,14 +42,14 @@ export default function ComparePage() {
             </tbody>
           </table>
         </div>
-        <p className="comparison-footnote">Competitor descriptions are based on their public product pages and documentation, accessed December 2026. Product capabilities, plans and prices can change. Check each vendor's current documentation before making a decision.</p>
+        <p className="comparison-footnote">Competitor descriptions are based on their public product pages and documentation, accessed December 2026. Product capabilities, plans and prices can change. Check each vendor&apos;s current documentation before making a decision.</p>
       </section>
       <section className="section compare-band">
         <div className="shell">
           <div className="section-head"><div className="eyebrow">THE XURELY DIFFERENCE</div><h2>Four principles behind TaskFlow.</h2><p>Our point of view is deliberately simple. Model choice belongs to you; the platform should make execution easier to operate.</p></div>
           <div className="cards">
             <article className="feature"><div className="feature-icon">01</div><h3>Your provider accounts</h3><p>Connect the model providers you choose. You control their accounts, limits and billing relationship.</p></article>
-            <article className="feature"><div className="feature-icon">02</div><h3>No token markup</h3><p>TaskFlow's subscription is for execution infrastructure. Model usage is billed directly by your chosen provider.</p></article>
+            <article className="feature"><div className="feature-icon">02</div><h3>No token markup</h3><p>TaskFlow&apos;s subscription is for execution infrastructure. Model usage is billed directly by your chosen provider.</p></article>
             <article className="feature"><div className="feature-icon">03</div><h3>AI-task-first design</h3><p>Product direction centered on queues, task state, provider-aware retries, approved fallbacks and concise digests.</p></article>
             <article className="feature"><div className="feature-icon">04</div><h3>Clear plans</h3><p>Choose a monthly capacity tier based on projects, concurrency, team size, channels and history retention.</p></article>
           </div>

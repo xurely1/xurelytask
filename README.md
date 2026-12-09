@@ -11,9 +11,23 @@ Developer-first durable AI execution infrastructure. Customers bring their own m
 - Row Level Security policies on every tenant-owned table
 - Deploy configuration for Vercel
 
+## MVP workspace capabilities
+
+The first operations MVP adds:
+- Personal workflow pack with workspace tasks, due dates, in-app daily operations brief, reminders and recurring reminders.
+- Shopping lists with quantities and purchased-item checkboxes.
+- Starter workflow packs for Product Managers, E-commerce operations, Clinic Operations and Legal Operations.
+- A daily brief calculated from saved workspace records (overdue and due-today tasks, reminders due, and completion counts).
+
+The Product Manager, E-commerce, Clinic and Legal packs are workflow templates/checklists in this MVP. They do not yet sync external Jira, Linear, Shopify, WooCommerce, calendar, practice-management or case-management APIs. The Clinic pack is limited to non-clinical administration; the Legal pack is limited to operational checklists and deadlines. TaskFlow does not provide diagnosis, treatment recommendations, legal advice, filings or autonomous professional decisions. Do not store sensitive patient records or privileged legal documents in these starter workspaces.
+
+## OpenClaw
+
+OpenClaw is an optional customer-operated, self-hosted agent runtime. It is free/open-source software, not a free hosted model/API service. Customers are responsible for their own runtime hosting, model-provider accounts and external API costs. The TaskFlow connector is planned, not live. See [docs/openclaw-connection.md](docs/openclaw-connection.md) for the security boundary and proposed bridge design. Do not request a personal OpenClaw Gateway bearer token through the browser; it is an operator-level credential.
+
 ## Not live yet
 
-This foundation does **not** yet include the durable worker, provider API adapters, encrypted credential vault, WhatsApp/Telegram webhook handlers, daily digest scheduler, billing, task execution or verified model-quota refresh detection. Those require backend implementation and provider credentials. The dashboard calls this out rather than pretending the integrations are live.
+This foundation does **not** yet include the durable execution worker, provider API adapters, encrypted credential vault, WhatsApp/Telegram webhook handlers, scheduled email/chat digest delivery, billing, autonomous task execution or verified model-quota refresh detection. Reminders and daily summaries currently appear inside the web workspace; they are not yet pushed at the scheduled time. External integrations require implementation and customer-owned API credentials. The dashboard labels these limitations rather than pretending the integrations are live.
 
 ## Requirements
 

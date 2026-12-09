@@ -20,7 +20,7 @@ const providers = [
 ] as const;
 
 const plans = [
-  { audience: "FOR INDIVIDUALS", name: "Individual", price: "$10", desc: "For independent developers, creators and AI enthusiasts.", features: ["1 project", "2 concurrent executions", "1 team member", "1 communication channel", "API and CLI access", "7-day execution history"] },
+  { audience: "FOR INDIVIDUALS", name: "Individual", price: "$10", desc: "For independent developers, creators and AI enthusiasts.", features: ["1 project", "2 concurrent executions", "1 team member", "1 communication channel", "Daily brief, reminders and shopping lists", "API and CLI access", "7-day execution history"] },
   { audience: "FOR PROFESSIONALS", name: "Professional", price: "$29", desc: "For freelancers, consultants, engineers and small studios.", features: ["5 projects", "10 concurrent executions", "3 team members", "1 communication channel", "API, CLI and webhooks", "Advanced model routing", "30-day execution history"], featured: true },
   { audience: "FOR ORGANIZATIONS", name: "Organization", price: "$79", desc: "For startups, engineering teams and growing businesses.", features: ["20 projects", "25 concurrent executions", "10 team members", "1 communication channel", "Shared queues and workspaces", "Permissions and audit logs", "90-day execution history"] },
   { audience: "FOR GROWING TEAMS", name: "Organization Scale", price: "$149", desc: "For larger teams running production AI workflows.", features: ["50 projects", "50 concurrent executions", "25 team members", "1 communication channel", "Advanced access controls", "Centralized workspace management", "180-day execution history"] }
@@ -36,7 +36,7 @@ export default function HomePage() {
       <header className="shell nav">
         <Logo />
         <nav className="navlinks" aria-label="Main navigation">
-          <a href="#product">Product</a><a href="#models">Models</a><Link href="/compare">Why Xurely</Link><Link href="/blog">Field notes</Link><a href="#pricing">Pricing</a>
+          <a href="#product">Product</a><a href="#use-cases">Use cases</a><a href="#models">Models</a><Link href="/compare">Why Xurely</Link><Link href="/blog">Field notes</Link><a href="#pricing">Pricing</a>
         </nav>
         <div className="nav-actions">
           <Link className="btn btn-secondary" href="/login">Sign in</Link>
@@ -95,18 +95,31 @@ export default function HomePage() {
         <div className="section-head"><div className="eyebrow">PICK YOUR STARTING POINT</div><h2>Simple for individuals. Flexible for developers.</h2><p>Choose a signup path that matches how you want to use TaskFlow. You can change your plan as your workload grows.</p></div>
         <div className="path-grid">
           <article className="path-card">
-            <div className="path-icon">{"</>"}</div><span className="path-kicker">BUILD WITH TASKFLOW</span><h3>I'm a developer</h3>
+            <div className="path-icon">{"</>"}</div><span className="path-kicker">BUILD WITH TASKFLOW</span><h3>I&apos;m a developer</h3>
             <p>Bring your own API keys, organise AI work by project and build around an execution layer that is designed for retries, checkpoints and provider choice.</p>
             <ul><li>Developer-first setup</li><li>API and CLI-oriented plans</li><li>Clear separation of platform and model costs</li></ul>
             <Link className="btn btn-primary" href="/signup?type=developer">Create developer account ↗</Link>
           </article>
           <article className="path-card path-card-alt">
-            <div className="path-icon">✳</div><span className="path-kicker">GET WORK OFF YOUR PLATE</span><h3>I'm an individual</h3>
+            <div className="path-icon">✳</div><span className="path-kicker">GET WORK OFF YOUR PLATE</span><h3>I&apos;m an individual</h3>
             <p>Start with a personal workspace. You do not need to design a workflow engine or manage infrastructure just to organise repeatable AI work.</p>
             <ul><li>Personal workspace</li><li>Choose your preferred AI provider</li><li>Upgrade when your needs grow</li></ul>
             <Link className="btn btn-secondary" href="/signup?type=individual">Create individual account ↗</Link>
           </article>
         </div>
+      </section>
+
+      <section className="section shell" id="use-cases">
+        <div className="section-head"><div className="eyebrow">START WITH THE WORK YOU ALREADY DO</div><h2>One execution layer. Everyday life and professional operations.</h2><p>Choose a starter workflow pack. TaskFlow keeps the tasks, due dates and operational context together while you connect the APIs and services you already use.</p></div>
+        <div className="cards">
+          <article className="feature"><div className="feature-icon">01</div><h3>Individuals</h3><p>Daily in-app brief, tasks, reminders, recurring personal admin and shopping lists. These core workspace features are available in the MVP.</p></article>
+          <article className="feature"><div className="feature-icon">02</div><h3>Product Managers</h3><p>Sprint follow-ups, blockers, customer feedback actions and release-readiness checklists. Jira, Linear and other APIs remain customer-connected integrations.</p></article>
+          <article className="feature"><div className="feature-icon">03</div><h3>E-commerce teams</h3><p>Store-health checklists, inventory and catalogue follow-ups, payment incident tracking and deployment tasks. Store APIs are supplied by the customer.</p></article>
+          <article className="feature"><div className="feature-icon">04</div><h3>Clinics</h3><p>Non-clinical appointment administration, staff operations and follow-up checklists. No diagnosis, treatment recommendations or patient-data integrations in this MVP.</p></article>
+          <article className="feature"><div className="feature-icon">05</div><h3>Lawyers</h3><p>Matter checklists, calendar deadlines and document follow-ups. TaskFlow provides operational workflow support only—not legal advice, filings or legal research.</p></article>
+          <article className="feature"><div className="feature-icon">06</div><h3>Bring your own APIs</h3><p>TaskFlow supplies the orchestration layer. You own the API accounts, credentials, usage charges and permissions for the services you connect.</p></article>
+        </div>
+        <p className="small-note" style={{textAlign:"center",marginTop:16}}>Professional workflow packs are starter templates. External API sync, scheduled notifications and autonomous execution are not represented as live features.</p>
       </section>
 
       <section className="section shell" id="product">
@@ -144,7 +157,7 @@ export default function HomePage() {
         <div className="center-action"><Link className="btn btn-secondary" href="/blog">Explore all field notes ↗</Link></div>
       </section>
 
-      <section className="section shell"><div className="cta"><h2>Your models. Your workflows. Your rules.</h2><p>Choose a starting point and get your TaskFlow workspace set up.</p><div className="cta-actions"><Link href="/signup?type=developer" className="btn">I'm a developer ↗</Link><Link href="/signup?type=individual" className="btn">I'm an individual ↗</Link></div></div></section>
+      <section className="section shell"><div className="cta"><h2>Your models. Your workflows. Your rules.</h2><p>Choose a starting point and get your TaskFlow workspace set up.</p><div className="cta-actions"><Link href="/signup?type=developer" className="btn">I&apos;m a developer ↗</Link><Link href="/signup?type=individual" className="btn">I&apos;m an individual ↗</Link></div></div></section>
 
       <footer className="shell footer"><Logo/><span>© {new Date().getFullYear()} Xurely. Get it done.</span><div className="footer-links"><Link href="/compare">Why Xurely</Link><Link href="/blog">Field notes</Link><a href="mailto:hello@xurely.co">Contact</a></div></footer>
     </main>
