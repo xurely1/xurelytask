@@ -112,7 +112,7 @@ export default function TaskFlowWorkspace({
     setLoading(false);
   }
 
-  useEffect(() => { void loadWorkspace(); /* load once per workspace */ }, [workspaceId]);
+  useEffect(() => { void loadWorkspace(); /* load once per workspace */ // eslint-disable-line react-hooks/exhaustive-deps\n  }, [workspaceId]);
 
   const today = localDayStart();
   const tomorrow = today + 24 * 60 * 60 * 1000;
@@ -178,7 +178,7 @@ export default function TaskFlowWorkspace({
     if (!supabase) return;
     if (reminder.recurrence_rule) {
       const nextDue = new Date(reminder.due_at);
-      const anchor = new Date();
+      const anchor = new Date(Math.max(Date.now(), nextDue.getTime()));
       let attempts = 0;
       while (nextDue.getTime() <= anchor.getTime() && attempts < 120) {
         if (reminder.recurrence_rule === "daily") nextDue.setDate(nextDue.getDate() + 1);
